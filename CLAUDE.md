@@ -1,0 +1,27 @@
+# CLAUDE.md
+
+Rules for AI assistants working in this repository.
+
+## Stack
+
+- Next.js (App Router), TypeScript in strict mode
+- Tailwind CSS, no separate CSS framework
+- Vercel for hosting
+- Node.js LTS
+
+## Conventions
+
+- Commits follow Conventional Commits: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`. One intent per commit.
+- Components live in `components/`, one component per file, PascalCase filenames.
+- Routes live in `app/`, folders lowercase, `page.tsx` and `layout.tsx` per route.
+- Shared helpers live in `lib/`. No business logic inside components.
+- Server components by default. Add `"use client"` only when state or browser APIs are needed.
+- No secrets in code, prompts or commits. Environment values come from `.env.local`, which is gitignored.
+- Every AI-assisted change is disclosed in the pull request or commit body.
+- Accessibility: semantic HTML first, labels on every input, visible focus states, contrast checked before merge.
+
+## Working style
+
+- Read the file before editing it.
+- Keep diffs small and explain the reasoning in the commit body when the change is not obvious.
+- Run `npm run build` before proposing a merge.
