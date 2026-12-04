@@ -1,0 +1,12 @@
+<form id="settings">
+  <input name="name" placeholder="Name" required>
+  <input name="email" placeholder="Email" required>
+  <input name="age" placeholder="Age">
+  <button>Save</button>
+</form>
+<script>
+document.getElementById('settings').onsubmit = e => {
+  e.preventDefault();
+  alert('Saved');
+};
+</script>
