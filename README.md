@@ -11,6 +11,18 @@ Capstone repository for the FlyRank AI Internship, Frontend AI Engineering track
 - Vercel for deployment
 - Git with Conventional Commits
 
+## Prerequisites
+
+- Node.js 20 LTS or newer (`node -v`)
+- Git 2.34 or newer (`git --version`)
+- An AI coding assistant with a terminal, such as Claude Code or Cursor
+
+Check both before you start:
+
+```bash
+node -v && git --version
+```
+
 ## Getting started
 
 ```bash
