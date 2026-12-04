@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings</title>
+<style>body{font-family:system-ui,sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem;color:#111}label{display:block;margin-top:1rem}input{display:block;width:100%;padding:.5rem;border:1px solid #555}[role=alert]{color:#a00000}button{margin-top:1rem;padding:.5rem 1rem}:focus-visible{outline:3px solid #0645ad;outline-offset:2px}</style>
+</head>
+<body>
+<main>
+<h1>Settings</h1>
+<form id="settings" novalidate aria-describedby="status">
+  <div><label for="name">Name</label>
+    <input id="name" name="name" autocomplete="name" aria-describedby="name-error">
+    <span id="name-error" role="alert"></span></div>
+  <div><label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+    <span id="email-error" role="alert"></span></div>
+  <div><label for="age">Age (optional)</label>
+    <input id="age" name="age" inputmode="numeric" aria-describedby="age-error">
+    <span id="age-error" role="alert"></span></div>
+  <button type="submit">Save</button>
+  <p id="status" aria-live="polite"></p>
+</form>
+<script src="validate.js"></script>
+<script>
+const form = document.getElementById('settings');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  const { ok, errors } = validateSettings(data);
+  for (const f of ['name', 'email', 'age']) {
+    document.getElementById(f + '-error').textContent = errors[f] || '';
+    document.getElementById(f).setAttribute('aria-invalid', errors[f] ? 'true' : 'false');
+  }
+  document.getElementById('status').textContent = ok ? 'Settings saved.' : 'Fix the errors above.';
+  if (!ok) document.getElementById(Object.keys(errors)[0]).focus();
+});
+</script>
+</main>
+</body>
+</html>
