@@ -25,3 +25,10 @@ Rules for AI assistants working in this repository.
 - Read the file before editing it.
 - Keep diffs small and explain the reasoning in the commit body when the change is not obvious.
 - Run `npm run build` before proposing a merge.
+
+## Rules learned from the workflow drill
+
+- Validation logic lives in a pure function (`src/validate.js`) with unit tests, never inline in the page script. Run `node --test test/validate.test.js` before committing.
+- Every form input has a `<label for>`, an error element with `role="alert"`, and `aria-invalid` set on failure. Placeholders are not labels.
+- Do not rely on native `required` or `type="email"` alone. They accept whitespace-only names and `a@b`. Use `novalidate` and our own checks.
+- Prompts must name files, constraints, example inputs and a verification step ("write the code, then write tests and run them").
